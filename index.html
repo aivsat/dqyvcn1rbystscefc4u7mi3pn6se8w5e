@@ -173,6 +173,15 @@
   .page{display:none}
   .page.active{display:block;padding-bottom:calc(70px + var(--safe-bottom))}
 
+  /* ETALASE: bagian atas diam, hanya daftar mainan yang scroll */
+  #page-etalase.active{display:flex;flex-direction:column;height:100vh;height:100dvh;
+    padding-bottom:0;box-sizing:border-box;overflow:hidden}
+  #page-etalase .header{position:static;flex-shrink:0}
+  #page-etalase .search,#page-etalase .stats,#page-etalase .chips{flex-shrink:0}
+  #page-etalase .grid{flex:1 1 0;min-height:0;overflow-y:auto;align-content:start;
+    -webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;
+    padding-top:4px}
+
   /* MODAL */
   .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;
     display:none;align-items:flex-end;justify-content:center}

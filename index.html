@@ -474,7 +474,6 @@
       </div>
     </div>
 
-    <div class="stats" id="statsBox"></div>
     <nav class="chips" id="chips"></nav>
     <main class="grid" id="grid"></main>
 
@@ -804,12 +803,6 @@ function renderStats(){
   const pendapatan = items.reduce((s,i)=>s+((+i.jual||0)*(+i.terjual||0)),0);
   const labaBersih = items.reduce((s,i)=>s+(((+i.jual||0)-(+i.modal||0))*(+i.terjual||0)),0);
 
-  const hEtalase = `
-    <div class="stat"><div class="lbl">Item / Stok</div><div class="val">${n} / ${stok}</div></div>
-    <div class="stat"><div class="lbl">Nilai Modal</div><div class="val">${rp(asetModal)}</div></div>
-    <div class="stat"><div class="lbl">Potensi Laba</div><div class="val ${potensiLaba>=0?'green':'red'}">${rp(potensiLaba)}</div></div>
-    <div class="stat"><div class="lbl">Total Terjual</div><div class="val">${items.reduce((s,i)=>s+(+i.terjual||0),0)} pcs</div></div>
-  `;
   
   const hLaporan = `
     <div class="stat" style="grid-column: span 2; background:#f4f9f6; border-color:#d1ebd9;">
@@ -820,11 +813,12 @@ function renderStats(){
       <div class="lbl" style="color:var(--blue)">Laba Bersih (Penjualan)</div>
       <div class="val blue" style="font-size:20px">${rp(labaBersih)}</div>
     </div>
+    <div class="stat"><div class="lbl">Item / Stok</div><div class="val">${n} / ${stok}</div></div>
+    <div class="stat"><div class="lbl">Total Terjual</div><div class="val">${items.reduce((s,i)=>s+(+i.terjual||0),0)} pcs</div></div>
     <div class="stat"><div class="lbl">Nilai Modal Sisa</div><div class="val">${rp(asetModal)}</div></div>
     <div class="stat"><div class="lbl">Potensi Laba Sisa</div><div class="val ${potensiLaba>=0?'green':'red'}">${rp(potensiLaba)}</div></div>
   `;
 
-  $("statsBox").innerHTML = hEtalase;
   $("statsLaporan").innerHTML = hLaporan;
 }
 
